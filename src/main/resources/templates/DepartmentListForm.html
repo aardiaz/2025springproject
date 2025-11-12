@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org">
+
+<head>
+	<meta charset="ISO-8859-1">
+	<title>departmentlist</title>
+</head>
+
+<body>
+	
+	<th:block th:insert="Header.html"></th:block>
+
+	<div class="container-fluid">
+		<div class="card">
+			<div class="card-header text-center bg-primary text-white ">
+				<h4>Department List</h4>
+			</div>
+
+			<div class="card-body">
+
+				<table class="table table-stripted">
+					
+					<div>
+						<a href="/dept/excel"> <input type="submit"  value="Excel" class="btn btn-success" > </a>
+						<a href="/dept/pdf"> <input type="submit" value="Pdf" class="btn btn-primary"> </a>
+					</div>
+
+					<thead>
+						<tr>
+							<th>Department Name</th>
+							<th>Department Head(HoD)</th>
+							<th>Department Phone</th>
+							<th>Action</th>
+						</tr>
+					</thead>
+
+					<tbody>
+						
+						<tr  th:each="d : ${dList}" >
+							
+							<td>[[${d.deptName}]]</td>
+							<td>[[${d.deptHead}]]</td>
+							<td>[[${d.deptPhone}]]</td>
+							<td>
+								<a th:href="@{/dept/edit(id=${d.deptId})}"> <input type="submit"  value="Edit" class="btn btn-success"> </a>
+								<a th:href="@{/dept/delete(id=${d.deptId})}"> <input type="submit" value="Delete" class="btn btn-danger"> </a>
+							</td>
+						</tr>
+
+					</tbody>
+				</table>
+
+			</div>
+
+			<div class="card-footer bg-warning text-center">copyright@2025</div>
+		</div>
+	</div>
+
+</body>
+
+</html>

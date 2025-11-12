@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="ISO-8859-1">
+<title>upload</title>
+</head>
+<body>
+	
+	<th:block th:insert="Header.html"></th:block>
+	
+		<div class="container-fluid">
+			<div class="card">
+				<div class="card-header text-center bg-primary text-white ">
+					<h4>Image Upload</h4>
+				</div>
+	
+				<div class="card-body">
+					
+				<form action="/upload" method="post" enctype="multipart/form-data"  >
+	
+					<div class="row p-2">
+						<div class="col-4">Select :</div>
+						<div class="col-6">
+							<input type="file" name="image" class="form-control">
+						</div>
+					</div>
+	
+	 
+					<div class="row p-2">
+						<div class="col-4"></div>
+						<div class="col-6">
+							<input type="submit" value="Upload" class="btn btn-success"  >
+						</div>
+					</div>
+					
+					</form>		
+					
+					[[${message}]]
+	
+				</div>
+	
+				<div class="card-footer bg-warning text-center">copyright@2025</div>
+			</div>
+		</div>
+
+
+</body>
+</html>

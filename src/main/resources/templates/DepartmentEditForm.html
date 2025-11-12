@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="ISO-8859-1">
+<title>edit</title>
+</head>
+<body>
+	
+	<th:block th:insert="Header.html"></th:block>
+	
+	<div class="container-fluid">
+			<div class="card">
+				<div class="card-header text-center bg-primary text-white ">
+					<h4>Edit Department </h4>
+				</div>
+	
+				<div class="card-body">
+					
+				<form action="/dept/update" method="post" th:object="${deptObject}" >
+	
+					<div class="row p-2">
+						<div class="col-4">Department Name</div>
+						<div class="col-6">
+							<input type="text" th:field="*{deptName}" class="form-control">
+						</div>
+					</div>
+	
+	
+					<div class="row p-2">
+						<div class="col-4">Department HoD</div>
+						<div class="col-6">
+							<input type="text" th:field="*{deptHead}" class="form-control">
+						</div>
+					</div>
+	
+					<div class="row p-2">
+						<div class="col-4">Department Phone</div>
+						<div class="col-6">
+							<input type="text" th:field="*{deptPhone}" class="form-control">
+						</div>
+					</div>
+	
+	
+					<div class="row p-2">
+						<div class="col-4"></div>
+						<div class="col-6">
+							<input type="submit" value="Update" class="btn btn-success"  >
+						</div>
+					</div>
+					
+					<input type="hidden" th:field="*{deptId}" >
+					
+					</form>		
+	
+				</div>
+	
+				<div class="card-footer bg-warning text-center">copyright@2025</div>
+			</div>
+		</div>
+
+</body>
+</html>
